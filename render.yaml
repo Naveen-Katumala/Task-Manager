@@ -1,0 +1,26 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: task-manager-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false # Render will prompt you to enter your MongoDB connection string (e.g. from MongoDB Atlas)
+      - key: JWT_SECRET
+        generateValue: true # Render will automatically generate a secure 256-bit JWT secret key
+      - key: NODE_ENV
+        value: production
+
+  # Frontend Static Site
+  - type: static
+    name: task-manager-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: true # Render will prompt you to enter your deployed backend's URL (e.g. https://task-manager-backend.onrender.com)
